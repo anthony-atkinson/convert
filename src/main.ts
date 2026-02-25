@@ -2,6 +2,7 @@ import type { FileFormat, FileData, FormatHandler, ConvertPathNode } from "./For
 import normalizeMimeType from "./normalizeMimeType.js";
 import handlers from "./handlers";
 import { TraversionGraph } from "./TraversionGraph.js";
+import { getFormatIcon } from "./formatIcons.js";
 
 /** Files currently selected for conversion */
 let selectedFiles: File[] = [];
@@ -249,6 +250,7 @@ async function buildOptionList () {
       newOption.setAttribute("format-index", (allOptions.length - 1).toString());
       newOption.setAttribute("mime-type", format.mime);
 
+      newOption.appendChild(getFormatIcon(format));
       const formatDescriptor = format.format.toUpperCase();
       if (simpleMode) {
         // Hide any handler-specific information in simple mode

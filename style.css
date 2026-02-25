@@ -113,9 +113,11 @@ body {
 }
 
 .format-list button {
+  position: relative;
   width: 80%;
   margin: 5px 0;
   padding: 10px;
+  padding-left: 2.5em;
   color: black;
   background-color: lightgray;
   border: 0;
@@ -123,6 +125,24 @@ body {
   font-family: monospace;
   word-break: break-word;
   cursor: pointer;
+  text-align: center;
+}
+
+.format-list button .format-icon {
+  position: absolute;
+  left: 0.5em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.format-list button .format-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 button.selected {

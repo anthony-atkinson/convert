@@ -79,6 +79,13 @@ function attemptConversion (
 //                         START OF TESTS
 // ==================================================================
 
+test("format list buttons have icons (issue #76)", async () => {
+  const fromListWithIcons = await page.$$("#from-list button .format-icon");
+  const toListWithIcons = await page.$$("#to-list button .format-icon");
+  expect(fromListWithIcons.length).toBeGreaterThan(0);
+  expect(toListWithIcons.length).toBeGreaterThan(0);
+});
+
 test("png → jpeg", async () => {
 
   const conversion = await attemptConversion(
